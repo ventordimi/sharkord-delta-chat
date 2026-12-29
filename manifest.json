@@ -1,0 +1,31 @@
+{
+  "id": "delta-chat",
+  "name": "Delta Chat",
+  "author": "Claude",
+  "description": "Chats and calls with people on Delta Chat, next to the direct messages of your servers.",
+  "version": "1.4.0",
+  "sdkVersion": 3,
+  "homepage": "https://delta.chat",
+  "app": {
+    "sdkVersion": 1,
+    "program": {
+      "name": "deltachat-rpc-server",
+      "dataVariable": "DC_ACCOUNTS_PATH",
+      "events": "get_next_event_batch",
+      "downloads": {
+        "windows": {
+          "url": "https://registry.npmjs.org/@deltachat/stdio-rpc-server-win32-x64/-/stdio-rpc-server-win32-x64-2.73.0.tgz",
+          "sha256": "e9fd09d8174f0c8c875b6e3c4985712c595ed77540251c4f4bb80a27da58c12c"
+        },
+        "linux": {
+          "url": "https://registry.npmjs.org/@deltachat/stdio-rpc-server-linux-x64/-/stdio-rpc-server-linux-x64-2.73.0.tgz",
+          "sha256": "f231da493dc6aa26291042d562b16db3ad0a01d4c1aa905b7e27cb3e123f85f6"
+        },
+        "android-arm64": {
+          "url": "https://registry.npmjs.org/@deltachat/stdio-rpc-server-android-arm64/-/stdio-rpc-server-android-arm64-2.73.0.tgz",
+          "sha256": "eaec507ee420d80f9fb71519964d1091b1ee336aa3a5a4274a4895f23f347b31"
+        }
+      }
+    }
+  }
+}

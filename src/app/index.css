@@ -1,0 +1,29 @@
+@import '../../vendor/sharkord/client/index.css';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  user-select: none;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+input,
+textarea,
+.selectable {
+  user-select: text;
+}
+
+/* the windows of the menus and of the picker are transparent */
+.is-see-through,
+.is-see-through body {
+  background: transparent !important;
+}
+
+[data-sonner-toast] [data-description] {
+  color: var(--muted-foreground) !important;
+}

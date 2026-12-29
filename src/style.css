@@ -1,0 +1,208 @@
+/* everything the app has as well, so that all classes are in one order */
+@import './app/index.css';
+
+@source "./app/classes.txt";
+@source "../vendor/sharkord";
+
+/* messages of Delta Chat, next to what .msg-content has from the client */
+.delta-text {
+  h1,
+  h2,
+  h3 {
+    margin: 0.5em 0 0.1em;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  h2 {
+    font-size: 1.25em;
+  }
+
+  h3 {
+    font-size: 1.1em;
+  }
+
+  .is-small {
+    font-size: 0.75em;
+    opacity: 0.7;
+  }
+
+  ul,
+  ol {
+    margin: 0.15em 0;
+    padding-left: 1.6em;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ul ul {
+    list-style: circle;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  blockquote {
+    margin: 0.15em 0;
+    border-left: 4px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: 4px;
+    padding-left: 0.7em;
+  }
+
+  hr {
+    margin: 0.5em 0;
+    border-color: var(--border);
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  code {
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    padding: 0.05em 0.3em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875em;
+    white-space: pre-wrap;
+  }
+
+  .spoiler {
+    border-radius: 4px;
+    background: #1e1f22;
+    padding: 0 0.1em;
+  }
+
+  .spoiler:not(.is-open) {
+    cursor: pointer;
+    user-select: none;
+
+    &,
+    * {
+      color: transparent !important;
+    }
+  }
+
+  .spoiler.is-open {
+    background: color-mix(in srgb, currentColor 20%, transparent);
+  }
+}
+
+/* the colours of sharkord++ */
+.delta-text .code-block {
+  position: relative;
+  margin: 0.25em 0;
+
+  pre {
+    overflow-x: auto;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 6px;
+    background: #0d1117;
+    padding: 0.5em 2.6em 0.5em 0.75em;
+    color: #e6edf3;
+  }
+
+  code {
+    border: 0;
+    background: none;
+    padding: 0;
+    white-space: pre;
+  }
+
+  i {
+    font-style: normal;
+  }
+
+  .code-kw {
+    color: #ff7b72;
+  }
+
+  .code-lit,
+  .code-num,
+  .code-attr,
+  .code-prop {
+    color: #79c0ff;
+  }
+
+  .code-str {
+    color: #a5d6ff;
+  }
+
+  .code-com {
+    color: #8b949e;
+    font-style: italic;
+  }
+
+  .code-fn {
+    color: #d2a8ff;
+  }
+
+  .code-ty,
+  .code-var {
+    color: #ffa657;
+  }
+
+  .code-an,
+  .code-tag {
+    color: #7ee787;
+  }
+
+  .code-add {
+    background: rgb(63 185 80 / 15%);
+    color: #3fb950;
+  }
+
+  .code-del {
+    background: rgb(248 81 73 / 15%);
+    color: #f85149;
+  }
+}
+
+.delta-text .code-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(127 127 127 / 35%);
+  border-radius: 6px;
+  background: rgb(127 127 127 / 20%);
+  color: #e6edf3;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &.is-done {
+    border-color: #4ade80;
+    color: #4ade80;
+    opacity: 1;
+  }
+
+  &::before {
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    content: '';
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E")
+      center / contain;
+  }
+
+  &.is-done::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+}
